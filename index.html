@@ -409,56 +409,79 @@ body::before { content:""; position:fixed; inset:0 0 auto;
   <div class="band hero"><div class="wrap">
     <p class="eyebrow">Personal reflection</p>
     <h1>What this project taught me</h1>
-    <p class="lede">A video reflection on the design project — what I learned, why it
-    matters, and what I will do differently next time.</p>
-    <div class="ph" style="margin-top:2.25rem"><b>Video goes here</b>
-    Record it, send me the file, and I will compress it and publish it into this page
-    so it plays inline. Keep it under about four minutes.</div>
+    <p class="lede">Four months of designing something that had to work in a real
+    Kelowna bedroom, and the two lessons that outlasted the deliverables.</p>
   </div></div>
 
   <div class="band alt"><div class="wrap">
-    <h2>What I covered</h2>
-    <p class="lede">Record to notes rather than reading a script — reading shows badly
-    on camera. All four parts below have to be covered.</p>
+    <h2>What I learned</h2>
+    <p>I started the term unable to model anything. By the end I had built a
+    ten-body SolidWorks part with an exploded view, and most of what I learned came
+    from it failing. The fan blades refused to extrude three times before I worked
+    out why: contours drawn line by line never welded closed, while rectangles and
+    circles are closed by construction. Nothing in a tutorial told me that. I found
+    it by noticing which features had worked and asking what they had in common.</p>
+    <p>The larger lesson had nothing to do with software. Our first prototype was a
+    spreadsheet, and it was the spreadsheet that caught the problem: 65 dB against a
+    60 dB limit, weeks before anyone bought a fan. I had assumed that building
+    something was how you find out whether it works. It turns out arithmetic finds
+    it earlier and for nothing.</p>
+    <p>What surprised me about myself is how readily I accepted a published number.
+    We quoted 263 CFM for months because it came from a government agency. When I
+    finally checked, the source never said how its two filters were arranged, and
+    the arrangement is the whole claim.</p>
 
-    <h3 style="margin-top:2rem">What? — what I learned</h3>
-    <ul class="plain">
-      <li>SolidWorks from zero: I had never modelled anything before this term.</li>
-      <li>A calculation model is more reliable than intuition. The noise problem was
-      found by arithmetic, not by building something and listening to it.</li>
-    </ul>
+    <h2 style="margin-top:3rem">Why it matters</h2>
+    <p>Failing cheaply and early is the part of the design process that actually
+    earns its keep. The requirements we set in Report 2 were what made that possible
+    — without a number attached to "quiet", there would have been nothing for the
+    calculation to fail against. Vague goals cannot be tested, so they get discovered
+    late, by a user.</p>
+    <p>The life cycle analysis gave me something I expect to keep using. Over five
+    years, the replaceable filters account for about 72.5 % of the carbon footprint
+    and the structural parts for roughly 1 %. The heavy, visible, expensive-looking
+    components are not where the impact sits. That holds for any product built
+    around a consumable, including the ventilation equipment my family makes, and it
+    is not something I would have guessed before running the numbers.</p>
+    <p>It also showed me what I am missing. I can model airflow but I have never
+    measured it, and our one unverified requirement is the one that needed an
+    instrument. Measurement is the gap I want to close next.</p>
 
-    <h3 style="margin-top:2rem">So what? — why it matters</h3>
-    <ul class="plain">
-      <li>The value of the design process is failing cheaply and early.</li>
-      <li>The life cycle analysis showed something that applies to every filter-based
-      product: the consumables dominate — 72.5 % of the five-year carbon footprint,
-      against about 1 % for the structural parts.</li>
-    </ul>
+    <h2 style="margin-top:3rem">What I will do next</h2>
+    <p>Two habits are coming with me. First: before building anything, build the
+    cheapest possible model of the riskiest assumption. A spreadsheet costs an
+    afternoon and a wrong prototype costs a month. Second: before a number goes into
+    a calculation, find out what was actually measured to produce it. "It came from
+    the EPA" is a citation, not a verification.</p>
+    <p>Concretely, I want to learn flow measurement properly — how a manometer and
+    an anemometer are used, and what a real CADR test looks like — so that next time
+    the airflow requirement does not end the project still unconfirmed. Fluid
+    mechanics and heat transfer are the courses I will treat as directly useful
+    rather than as requirements to clear.</p>
 
-    <h3 style="margin-top:2rem">Now what? — what I will do next</h3>
-    <ul class="plain">
-      <li>Build the cheapest possible model of the riskiest assumption first, before
-      committing to anything physical.</li>
-    </ul>
-
-    <h3 style="margin-top:2rem">Information gaps</h3>
-    <ul class="plain">
-      <li><strong>The gap:</strong> a government source published an airflow figure for
-      a two-filter build without saying how the filters were arranged — and that one
-      detail decides whether the whole airflow assumption holds.</li>
-      <li><strong>How I closed it:</strong> reasoned from flow resistance. Filters in
-      series add resistance, so airflow can only drop; the published figure is higher
-      than the single-filter value, so the build cannot be a series stack.</li>
-      <li><strong>Technical sources:</strong> the EPA page, Holder et al. 2022, the fan
-      laws. <strong>Non-technical:</strong> teammates and our TA.</li>
-      <li><strong>Next:</strong> ASHRAE filter pressure-drop data and the original
-      journal article behind the EPA page.</li>
-    </ul>
-    <div class="slot"><span class="slot-tag">Write this · Say it in your own words on camera</span><ul><li>These are the points, not a script. Pick one or two per section and go deep rather than listing everything.</li><li>The information gap is the strongest part — it shows judgement, not a software skill.</li></ul></div>
+    <h2 style="margin-top:3rem">Information gaps</h2>
+    <p>The clearest gap I hit was not a skill but a hole in a source. The EPA page we
+    built our airflow assumption on reports 263 CFM for a two-filter box fan cleaner
+    and never states how the two filters are arranged. Stacked or side by side are
+    different machines, and our CAD model assumed stacked.</p>
+    <p>I could not close that gap with a better search, so I reasoned from physics
+    instead. Adding a filter in series adds flow resistance, so airflow can only
+    fall; the published figure is higher than the single-filter value of 156 CFM, so
+    the tested build almost certainly is not a series stack. The infographic on the
+    same page mentions a triangular cardboard base, which fits a wedge where both
+    filters feed the fan in parallel.</p>
+    <p>The sources that got me there were the EPA research page, Holder et al.
+    (2022) behind it, and the fan laws from our course textbook. The non-technical
+    sources mattered as much: arguing it through with my teammates forced me to
+    state the reasoning in a way that held up, and our TA pushed us to write it as a
+    documented limitation rather than quietly fixing the number.</p>
+    <p>If I kept working on this, I would go to ASHRAE's filter pressure-drop data
+    for the resistance figures, and read the Holder paper itself rather than the
+    summary page — the methods section is where the build geometry would be
+    described. The general lesson is that a public summary is written for a
+    conclusion, and the detail you need is usually one source further down.</p>
   </div></div>
 </div>
-
 <script>
 (function(){
   var views=['about','project','reflection'];
