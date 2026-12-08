@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zifu Wang — Engineering ePortfolio</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: single column, full-bleed alternating bands, 760px reading measure */
+:root {
+  --bg:#FFFFFF; --band:#F2F5F8; --ink:#16293F; --ink-2:#5A6B80; --line:#DBE2EA;
+  --accent:#E0761B; --accent-soft:#FDF0E3; --blue:#2A78D6; --card:#FFFFFF;
+  --sans:'IBM Plex Sans',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#0E1620; --band:#141F2C; --ink:#E6EDF5; --ink-2:#9AAABC; --line:#26354A;
+  --accent:#F08A32; --accent-soft:#2A1C0E; --blue:#5B9EEA; --card:#182433;
+  color-scheme:dark; } }
+:root[data-theme="dark"] {
+  --bg:#0E1620; --band:#141F2C; --ink:#E6EDF5; --ink-2:#9AAABC; --line:#26354A;
+  --accent:#F08A32; --accent-soft:#2A1C0E; --blue:#5B9EEA; --card:#182433;
+  color-scheme:dark; }
+
+body { background:var(--bg); color:var(--ink); font-family:var(--body);
+  font-size:16px; line-height:1.65; margin:0; }
+.band { background:var(--bg); }
+.band.alt { background:var(--band); }
+.wrap { max-width:860px; margin:0 auto; padding-block:3.5rem;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px)); }
+h1,h2,h3 { font-family:var(--sans); text-wrap:balance; margin:0; }
+h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.1; font-weight:700; letter-spacing:-.02em; }
+h2 { font-size:clamp(1.35rem,3vw,1.75rem); font-weight:700; letter-spacing:-.01em; }
+h3 { font-size:1.05rem; font-weight:600; }
+p { max-width:65ch; }
+.eyebrow { font-family:var(--mono); font-size:.72rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--accent); margin:0 0 .6rem; }
+.lede { font-size:1.12rem; color:var(--ink-2); max-width:60ch; }
+.hero { margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem); }
+
+.stats { display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; margin-top:2.25rem;
+  padding-top:1.75rem; border-top:1px solid var(--line); }
+.stat b { display:block; font-family:var(--sans); font-size:1.75rem; font-weight:700;
+  color:var(--accent); font-variant-numeric:tabular-nums; line-height:1.1; }
+.stat span { font-size:.85rem; color:var(--ink-2); }
+
+table { border-collapse:collapse; width:100%; font-size:.92rem; }
+th,td { text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line); }
+th { font-family:var(--mono); font-size:.72rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-2); font-weight:500; }
+td.code { font-family:var(--mono); white-space:nowrap; }
+.scroll { overflow-x:auto; }
+
+.steps { display:grid; gap:1.25rem; margin-top:2rem; }
+.step { display:grid; grid-template-columns:3.1rem 1fr; gap:1.25rem;
+  align-items:start; }
+.step-n { font-family:var(--mono); font-size:.8rem; color:var(--accent);
+  border:1px solid var(--accent); border-radius:999px; width:3.1rem; height:3.1rem;
+  display:grid; place-items:center; }
+.step h3 { margin-bottom:.2rem; }
+.step p { margin:.1rem 0 0; color:var(--ink-2); font-size:.95rem; }
+.step .found { color:var(--ink); border-left:3px solid var(--accent);
+  padding-left:.9rem; margin-top:.75rem; }
+
+figure { margin:1.5rem 0 0; }
+figure img { width:100%; max-width:100%; display:block; border:1px solid var(--line);
+  border-radius:4px; background:#fff; }
+figcaption { font-size:.85rem; color:var(--ink-2); margin-top:.55rem; max-width:62ch; }
+.two { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1.5rem; }
+.two > figure { margin-top:0; min-width:0; }
+.three { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:1.25rem; margin-top:1.5rem; align-items:start; }
+.three > figure { margin-top:0; min-width:0; }
+.three img { aspect-ratio:1/1; object-fit:cover; }
+
+.slot { border:1.5px dashed var(--accent); background:var(--accent-soft);
+  border-radius:4px; padding:1rem 1.1rem; margin:1.25rem 0 0; }
+.slot-tag { font-family:var(--mono); font-size:.68rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--accent); display:block; margin-bottom:.5rem; }
+.slot ul { margin:0; padding-left:1.1rem; font-size:.9rem; color:var(--ink); }
+.slot li { margin:.3rem 0; }
+
+.ph { border:1.5px dashed var(--line); border-radius:4px; padding:2.25rem 1.1rem;
+  text-align:center; color:var(--ink-2); font-size:.9rem; background:var(--card); }
+.ph b { display:block; font-family:var(--mono); font-size:.72rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:.4rem; }
+
+.note { background:var(--ink); color:var(--bg); font-size:.9rem; }
+.note .wrap { padding-block:1.25rem; }
+.note b { font-family:var(--mono); font-size:.72rem; letter-spacing:.1em;
+  text-transform:uppercase; }
+.note p { margin:.35rem 0 0; opacity:.85; max-width:70ch; }
+
+ul.plain { padding-left:1.15rem; max-width:65ch; }
+ul.plain li { margin:.4rem 0; }
+.pal { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+.sw { font-family:var(--mono); font-size:.72rem; padding:.45rem .6rem;
+  border-radius:3px; border:1px solid var(--line); }
+
+.view { display:none; }
+.view.active { display:block; }
+.topnav { position:sticky; top:env(safe-area-inset-top,0px); z-index:20;
+  background:var(--bg); border-bottom:1px solid var(--line); }
+.topnav .wrap { padding-block:.85rem; display:flex; flex-wrap:wrap;
+  align-items:baseline; gap:.5rem 1.5rem; }
+.topnav .me { font-family:var(--sans); font-weight:700; margin-right:auto; }
+.topnav a { font-family:var(--mono); font-size:.76rem; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink-2); text-decoration:none;
+  padding:.3rem 0; border-bottom:2px solid transparent; }
+.topnav a:hover { color:var(--ink); }
+.topnav a.on { color:var(--accent); border-bottom-color:var(--accent); }
+.topnav a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+body::before { content:""; position:fixed; inset:0 0 auto;
+  height:env(safe-area-inset-top,0px); z-index:30; background:var(--bg); }
+.vid { width:100%; border-radius:4px; border:1px solid var(--line);
+  background:#000; display:block; }
+</style>
+</head>
+<body>
+
+
+<nav class="topnav"><div class="wrap">
+  <span class="me">Zifu Wang</span>
+  <a href="#about" data-v="about">About Me</a>
+  <a href="#project" data-v="project">Project Entry</a>
+  <a href="#reflection" data-v="reflection">Reflection</a>
+</div></nav>
+
+<div class="view" id="view-about">
+  <div class="band hero"><div class="wrap">
+    <p class="eyebrow">UBC Okanagan · First-year engineering</p>
+    <h1>About me</h1>
+    <p class="lede">Heading into Mechanical Engineering, with an interest in indoor
+    air quality, ventilation and thermal management.</p>
+    <div class="stats"><div class="stat"><b style="font-size:1.05rem">
+    wangzf01@student.ubc.ca</b><span>Get in touch about indoor air quality or HVAC</span></div></div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2>Why engineering</h2>
+    <p>I am a first-year engineering student at UBC Okanagan, heading into Mechanical
+    Engineering. I grew up around a family business that designs and manufactures
+    heat recovery ventilation and heat exchange products, so engineering was never an
+    abstract idea to me — I saw units being assembled, airflow being measured, and
+    designs changing because a test said they had to. Choosing it was the natural next
+    step rather than a leap.</p>
+
+    <h2 style="margin-top:2.5rem">Skills and learning</h2>
+    <p>Outside school I help with hands-on product testing for that business. It is a
+    small role, but it taught me what sits between a drawing and a product that works:
+    the tolerance that turns out to matter, the measurement that contradicts the
+    specification, the fix that is obvious only once something has been built. This
+    term added the other half — modelling in SolidWorks, and checking a design with a
+    calculation model before committing to materials. I am in my first year and still
+    building the foundation, and I would rather say that plainly than overstate what I
+    can do.</p>
+
+    <h2 style="margin-top:2.5rem">Where I am going</h2>
+    <p>I am heading into Mechanical Engineering, with an interest in indoor air
+    quality, ventilation and thermal management. That is the field my family works in,
+    and I have chosen it deliberately rather than inherited it. This project showed me
+    where the gap is: the equipment that keeps indoor air clean and comfortable is
+    priced out of reach for the people who need it most. Making that kind of
+    technology affordable is the problem I want to work on.</p>
+
+    <h2 style="margin-top:2.5rem">Outside engineering</h2>
+    <p>Outside class I play video games and spend time in the gym. The gym is the one
+    I have kept up longest; the appeal is that the progress is slow and measurable.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <p class="eyebrow">Work</p>
+    <h2>What I have built</h2>
+    <p>The design project below is my main piece of engineering work so far: a $96
+    air cleaner for wildfire smoke, where I built the CAD model and the analysis
+    behind the noise fix.</p>
+    <p><a href="#project" style="color:var(--accent);font-weight:600">See the project →</a></p>
+  </div></div>
+</div>
+
+<div class="view" id="view-project">
+<div class="band hero"><div class="wrap">
+  <p class="eyebrow">APSC 169 · Design Project · Team L204</p>
+  <h1>Breathing easier for ninety-six dollars</h1>
+  <p class="lede">A box fan, two MERV 13 filters and a cardboard shroud — an air
+  cleaner for Kelowna homes that have no air conditioning and no filtration when the
+  wildfire smoke arrives.</p>
+  <div class="stats">
+    <div class="stat"><b>$95.64</b><span>Material cost</span></div>
+    <div class="stat"><b>&ge;&nbsp;98&nbsp;%</b><span>PM2.5 removed, measured</span></div>
+    <div class="stat"><b>42&nbsp;dB</b><span>Quieter than a conversation</span></div>
+    <div class="stat"><b>3</b><span>Prototypes, each cheaper than the next was risky</span></div>
+  </div>
+  <figure style="margin-top:2.25rem"><img src="img/cad_iso.jpg" alt="Isometric CAD view of the air cleaner">
+  <figcaption>The unit as modelled in SolidWorks: a 20.5 in housing with an 18 in
+  bore for the fan, the shroud on the outlet face, and rubber feet underneath.</figcaption></figure>
+</div></div>
+
+<div class="band alt"><div class="wrap">
+  <p class="eyebrow">The problem</p>
+  <h2>Cooling a home and keeping smoke out pull in opposite directions</h2>
+  <p>Kelowna summers now bring weeks of wildfire smoke, and the fine particles it
+  carries — PM2.5, small enough to reach deep into the lungs — come indoors with it.
+  Many homes and rentals here have no air conditioning, so the only way to cool a room
+  is to open a window. That is the trap this project started from: the window that
+  cools the room is the one letting the smoke in. Commercial air cleaners that could
+  fix it cost several hundred dollars, which puts them out of reach for most renters.</p>
+  <div class="ph" style="margin-top:1.5rem"><b>Image needed</b>
+  A smoky-sky photo you took yourself (copyright-safe). Caption it with the date,
+  the place and the air quality index that day.</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <p class="eyebrow">The target</p>
+  <h2>What the design had to do</h2>
+  <p class="lede">Five requirements it had to pass and one criterion it was judged on —
+  set in Report 2 from what residents, landlords and health authorities needed.</p>
+  <div class="scroll"><table>
+    <tr><th></th><th>Requirement</th><th>In plain words</th></tr>
+    <tr><td class="code">R1</td><td class="code">Material cost &lt; $100</td><td>A renter can afford it</td></tr>
+    <tr><td class="code">R2</td><td class="code">No ozone emission</td><td>No harmful by-products</td></tr>
+    <tr><td class="code">R3</td><td class="code">Temperature rise &lt; 2 °C</td><td>It must not heat the room</td></tr>
+    <tr><td class="code">R4</td><td class="code">CADR &ge; 150 CFM</td><td>Enough clean air for a bedroom</td></tr>
+    <tr><td class="code">R5</td><td class="code">PM2.5 reduction &ge; 60 %</td><td>It actually works</td></tr>
+    <tr><td class="code">C2</td><td class="code">Noise &le; 60 dB</td><td>You can sleep next to it</td></tr>
+  </table></div>
+</div></div>
+
+<div class="band alt"><div class="wrap">
+  <p class="eyebrow">How we got there</p>
+  <h2>Three prototypes, cheapest first</h2>
+  <p class="lede">Each prototype existed to test the riskiest thing we still did not
+  know — and the cheapest one found the problem that mattered.</p>
+
+  <div class="steps">
+    <div class="step"><div class="step-n">01</div><div>
+      <h3>Eight concepts, drawn by hand</h3>
+      <p>C-Sketch in studio: each person drew, passed the sheet on, and built on
+      what the last person had drawn. No idea was costed or judged yet.</p>
+      <figure><img src="img/sketches.jpg" alt="Four hand-drawn C-Sketch concept sheets">
+      <figcaption>C-Sketch sheets from Studio 3.1. Ideas were passed between team
+      members and extended, which is how the shroud and the two-filter layout first
+      appeared.</figcaption></figure>
+    </div></div>
+
+    <div class="step"><div class="step-n">02</div><div>
+      <h3>Screened against the requirements, then ranked</h3>
+      <p>Every concept was first checked pass/fail against R1–R5, then the survivors
+      were scored in a weighted decision matrix. Concept 2 — a box fan pulling air
+      through two filters — came first.</p>
+      <p>Screening removed concepts faster than scoring could. Anything battery-powered
+      failed on cost once we worked out that running a fan for a full day needs roughly
+      1.4 kWh, and the concepts built around carbon canisters were cut because activated
+      carbon adsorbs gases, not particles. For the concepts that survived, we set the
+      weights in two steps: a pairwise comparison to fix the order of the criteria, then
+      a 100-point allocation across them.</p>
+    </div></div>
+
+    <div class="step"><div class="step-n">03</div><div>
+      <h3>Prototype 1 — a calculation model that cost nothing</h3>
+      <p>Before building anything we modelled the room as a single well-mixed volume
+      and solved the PM2.5 mass balance, the fan's heat load and the sound level.</p>
+      <p class="found"><strong>What it found:</strong> the design met every
+      requirement except noise — 65 dB against a 60 dB limit. A problem caught on a
+      spreadsheet, weeks before anyone bought a fan.</p>
+    </div></div>
+
+    <div class="step"><div class="step-n">04</div><div>
+      <h3>Prototype 2 — CAD, and the fix</h3>
+      <p>The SolidWorks model turned the concept into real geometry: a 20.5 in
+      housing with an 18 in bore, two filters on the intake face, and a shroud that
+      closes off the corners outside the blade circle.</p>
+      <p class="found"><strong>The fix:</strong> sound rises with the logarithm of
+      fan speed while airflow rises linearly, so cutting speed to 70 % costs 30 % of
+      the airflow but buys 7.8 dB — and no part changes.</p>
+      <figure><img src="img/cad_exp.jpg" alt="Exploded view of the ten-body CAD model">
+      <figcaption>Exploded along the airflow axis: the shroud, the fan and its
+      housing, then the two MERV 13 filters that sit flat against the intake face.
+      The shroud is the panel that closes off the four corners outside the blade
+      circle, where air would otherwise short-circuit past the filters.</figcaption></figure>
+      <div class="two" style="margin-top:1.5rem">
+        <figure><img src="img/cad_front.jpg" alt="Front view of the fan through the bore">
+        <figcaption>Front view through the 18 in bore. The five blades and the hub
+        were modelled so the bore and the shroud opening match the blade sweep.</figcaption></figure>
+        <figure><img src="img/cad_side.jpg" alt="Side view showing the layer stack-up">
+        <figcaption>Side view, showing how thin the whole assembly is: two 0.75 in
+        filters, a 4.5 in housing and a 0.25 in shroud.</figcaption></figure>
+      </div>
+      <div class="two" style="margin-top:1.5rem">
+        <figure><img src="img/c_noise.png" alt="Sound level against fan speed">
+        <figcaption>Sound level falls faster than airflow because it follows
+        50·log₁₀ of the speed ratio. Anything above 79 % speed fails the 60 dB
+        criterion.</figcaption></figure>
+        <figure><img src="img/c_cadr.png" alt="Clean air delivery rate against fan speed">
+        <figcaption>Clean-air delivery falls only in proportion to speed, so 70 %
+        still leaves 184 CFM — 34 CFM of margin above the 150 CFM requirement.</figcaption></figure>
+      </div>
+    </div></div>
+
+    <div class="step"><div class="step-n">05</div><div>
+      <h3>Prototype 3 — a cardboard scale model, actually tested</h3>
+      <p>Two 50 mm fans, one MERV 13 filter and a shroud, run on a 9 V battery inside
+      a tarp enclosure filled with smoke, logged with a PM2.5 monitor.</p>
+      <figure><img src="img/c_pm25.png" alt="PM2.5 reduction: literature, prediction and measurement">
+      <figcaption>The scale model cleared the enclosure from the sensor's 999.9 µg/m³
+      ceiling to 17.1 µg/m³ in about 27 minutes. Because the sensor saturated, 98 % is
+      a lower bound rather than an exact figure.</figcaption></figure>
+      <div class="three">
+        <figure><img src="img/p3_build.jpg" alt="Inside the cardboard model: fan, breadboard and battery">
+        <figcaption>Inside the housing: a 50 mm fan set into the rear panel, run from
+        a 9 V battery through a breadboard.</figcaption></figure>
+        <figure><img src="img/p3_unit.jpg" alt="The finished model with filter media on its faces">
+        <figcaption>Finished, with MERV 13 filter media wrapped around the intake
+        faces and taped down at the edges.</figcaption></figure>
+        <figure><img src="img/p3_test.jpg" alt="Test setup with enclosure, smoke source and PM2.5 meter">
+        <figcaption>The test: a cardboard enclosure, a smoke source in a metal pan,
+        and a handheld PM2.5 meter logging the decay.</figcaption></figure>
+      </div>
+    </div></div>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <p class="eyebrow">Systems view</p>
+  <h2>Why affordability, not airflow, decides whether it works</h2>
+  <p>Mapping the problem as a causal loop diagram showed that the device degrades
+  itself: running it loads the filters, which lowers clean-air delivery, which pushes
+  indoor PM2.5 back up. The only thing that breaks that loop is replacing filters —
+  and that depends on what a household can keep paying for.</p>
+  <figure><img src="img/causal.jpg" alt="Causal loop diagram of indoor smoke exposure">
+  <figcaption>Fifteen elements, each link signed + or −. B1 is the balancing loop the
+  design is meant to create; R1 is the reinforcing loop that filter loading creates
+  against it.</figcaption></figure>
+</div></div>
+
+<div class="band alt"><div class="wrap">
+  <p class="eyebrow">Result</p>
+  <h2>Where it landed, and what is still unknown</h2>
+  <div class="scroll"><table>
+    <tr><th>Requirement</th><th>Result</th><th>Status</th></tr>
+    <tr><td>Material cost &lt; $100</td><td class="code">$95.64</td><td>Pass</td></tr>
+    <tr><td>No ozone</td><td class="code">Mechanical filtration only</td><td>Pass</td></tr>
+    <tr><td>Temperature rise &lt; 2 °C</td><td class="code">No rise measured</td><td>Pass</td></tr>
+    <tr><td>CADR &ge; 150 CFM</td><td class="code">Never measured</td><td>Open</td></tr>
+    <tr><td>PM2.5 reduction &ge; 60 %</td><td class="code">&ge; 98 % (scale model)</td><td>Pass</td></tr>
+    <tr><td>Noise &le; 60 dB</td><td class="code">38.9–42.3 dB</td><td>Pass</td></tr>
+  </table></div>
+  <h3 style="margin-top:2rem">Limitations</h3>
+  <ul class="plain">
+    <li>CADR was never measured — a fan burned out during testing, so the airflow
+    requirement remains the biggest unverified claim.</li>
+    <li>These are small-scale results. A full-size unit in a real room will almost
+    certainly remove less.</li>
+    <li>The monitor saturated at 999.9 µg/m³ and no fan-off control run was done, so
+    the 98 % figure is an estimate with a known direction of error.</li>
+    <li>The published 263 CFM figure is for a two-filter build whose geometry the
+    source never specifies. Stacking filters in series raises resistance, so the real
+    figure for our geometry is lower.</li>
+  </ul>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <p class="eyebrow">My part</p>
+  <h2>What I did on this project</h2>
+  <ul class="plain">
+    <li><strong>Built the CAD model</strong> — the full multi-body SolidWorks part:
+    housing, bore, stacked filters, shroud, foam ring and feet, plus the exploded
+    view and orthographic renders.</li>
+    <li><strong>Wrote the Prototype 2 analysis</strong>, including the fan-law
+    scaling (Q ∝ N, ΔL = 50·log₁₀(N₂/N₁), P ∝ N³) that produced the 70 % operating
+    point.</li>
+    <li><strong>Questioned the source data.</strong> The 263 CFM we had been quoting
+    comes from a two-filter build the source never describes. Adding a filter in
+    series raises resistance, so airflow cannot rise above the single-filter value —
+    the published build is almost certainly a parallel wedge. I documented it as a
+    limitation and handed it to Prototype 3 to measure rather than leave it as an
+    unverified pass.</li>
+    <li><strong>Did the life cycle mass calculations</strong>, which showed that the
+    consumable filters account for 72.5 % of the five-year carbon footprint while the
+    structural parts account for about 1 %.</li>
+  </ul>
+  <p style="margin-top:1.5rem">I grew up around a family business that makes
+  ventilation and heat exchange products, and I help test them. A published airflow
+  figure is the kind of claim I had already learned not to take at face value.</p>
+</div></div>
+
+<div class="band alt"><div class="wrap">
+  <p class="eyebrow">Next</p>
+  <h2>What I would do with another term</h2>
+  <ul class="plain">
+    <li>Build it full size and measure CADR properly — the one number still missing.</li>
+    <li>Test stacked filters against a parallel wedge to settle the airflow question.</li>
+    <li>Attack the consumable cost, since that is where both the money and the
+    environmental impact actually sit.</li>
+  </ul>
+  <figure style="margin-top:1.75rem">
+    <video class="vid" controls preload="metadata" src="project-video.mp4"></video>
+    <figcaption>The team's five-minute project video, covering the problem, the design
+    specifications, the three prototypes and the test results.</figcaption>
+  </figure>
+</div></div>
+
+</div>
+
+<div class="view" id="view-reflection">
+  <div class="band hero"><div class="wrap">
+    <p class="eyebrow">Personal reflection</p>
+    <h1>What this project taught me</h1>
+    <p class="lede">A video reflection on the design project — what I learned, why it
+    matters, and what I will do differently next time.</p>
+    <div class="ph" style="margin-top:2.25rem"><b>Video goes here</b>
+    Record it, send me the file, and I will compress it and publish it into this page
+    so it plays inline. Keep it under about four minutes.</div>
+  </div></div>
+
+  <div class="band alt"><div class="wrap">
+    <h2>What I covered</h2>
+    <p class="lede">Record to notes rather than reading a script — reading shows badly
+    on camera. All four parts below have to be covered.</p>
+
+    <h3 style="margin-top:2rem">What? — what I learned</h3>
+    <ul class="plain">
+      <li>SolidWorks from zero: I had never modelled anything before this term.</li>
+      <li>A calculation model is more reliable than intuition. The noise problem was
+      found by arithmetic, not by building something and listening to it.</li>
+    </ul>
+
+    <h3 style="margin-top:2rem">So what? — why it matters</h3>
+    <ul class="plain">
+      <li>The value of the design process is failing cheaply and early.</li>
+      <li>The life cycle analysis showed something that applies to every filter-based
+      product: the consumables dominate — 72.5 % of the five-year carbon footprint,
+      against about 1 % for the structural parts.</li>
+    </ul>
+
+    <h3 style="margin-top:2rem">Now what? — what I will do next</h3>
+    <ul class="plain">
+      <li>Build the cheapest possible model of the riskiest assumption first, before
+      committing to anything physical.</li>
+    </ul>
+
+    <h3 style="margin-top:2rem">Information gaps</h3>
+    <ul class="plain">
+      <li><strong>The gap:</strong> a government source published an airflow figure for
+      a two-filter build without saying how the filters were arranged — and that one
+      detail decides whether the whole airflow assumption holds.</li>
+      <li><strong>How I closed it:</strong> reasoned from flow resistance. Filters in
+      series add resistance, so airflow can only drop; the published figure is higher
+      than the single-filter value, so the build cannot be a series stack.</li>
+      <li><strong>Technical sources:</strong> the EPA page, Holder et al. 2022, the fan
+      laws. <strong>Non-technical:</strong> teammates and our TA.</li>
+      <li><strong>Next:</strong> ASHRAE filter pressure-drop data and the original
+      journal article behind the EPA page.</li>
+    </ul>
+    <div class="slot"><span class="slot-tag">Write this · Say it in your own words on camera</span><ul><li>These are the points, not a script. Pick one or two per section and go deep rather than listing everything.</li><li>The information gap is the strongest part — it shows judgement, not a software skill.</li></ul></div>
+  </div></div>
+</div>
+
+<script>
+(function(){
+  var views=['about','project','reflection'];
+  function show(){
+    var h=(location.hash||'').replace('#','');
+    if(views.indexOf(h)<0) h='about';
+    views.forEach(function(v){
+      var el=document.getElementById('view-'+v);
+      if(el) el.classList.toggle('active', v===h);
+    });
+    document.querySelectorAll('.topnav a').forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('data-v')===h);
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+
+</body>
+</html>
